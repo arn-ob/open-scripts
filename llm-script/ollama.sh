@@ -4,7 +4,7 @@ set -e
 
 echo "Updating packages..."
 sudo apt update
-sudo apt install -y curl zstd
+sudo apt install -y curl zstd nvtop
 
 echo "Installing Ollama..."
 curl -fsSL https://ollama.com/install.sh | sh
@@ -41,8 +41,8 @@ sudo systemctl enable ollama
 echo "Restarting Ollama..."
 sudo systemctl restart ollama
 
-echo "Waiting for Ollama to start..."
-sleep 5
+# echo "Waiting for Ollama to start..."
+# sleep 5
 
 echo "Checking service status..."
 sudo systemctl status ollama --no-pager
